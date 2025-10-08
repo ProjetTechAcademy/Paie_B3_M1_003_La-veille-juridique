@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Paie_B3_M1_003_La veille juridique — Mode sombre premium</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      /* Palette sombre bleu premium */
+      --bg:#0b1226; --bg2:#0a0f22; --card:rgba(17,24,39,.92);
+      --ink:#e5e7eb; --muted:#9ca3af; --line:#1f2937;
+      --blue:#3b82f6; --cyan:#06b6d4; --rose:#ec4899; --amber:#f59e0b; --emerald:#22c55e; --violet:#8b5cf6; --pink:#db2777;
+    }
+    html,body{height:100%}
+    body{font-family:'Inter',sans-serif; background:linear-gradient(180deg,var(--bg),var(--bg2)); color:var(--ink)}
+    .card{background:var(--card); border:1px solid var(--line); border-radius:1.25rem; box-shadow:0 8px 30px rgba(0,0,0,.35); margin-bottom:1.25rem}
+    .hdr{cursor:pointer; padding:1rem 1.25rem; display:flex; align-items:center; justify-content:space-between; border-radius:1.25rem}
+    .hdr:hover{background:#0f172a}
+    .cnt{max-height:0; overflow:hidden; transition:max-height .5s ease, padding .5s ease; padding:0 1.25rem}
+    .cnt.open{max-height:70vh; overflow:auto; padding-bottom:1.25rem}
+    @media (max-width: 767px){.cnt.open{max-height:60vh}}
+    @media (min-width: 1024px){.cnt.open{max-height:80vh}}
+    .icon{transition:transform .3s ease; color:#94a3b8}
+    .icon.open{transform:rotate(180deg)}
+    .box{background:#0b1226; border-left:4px solid var(--blue); border-radius:.9rem; padding:1rem; margin-top:1rem; border:1px solid #243042}
+    .q{background:#0b1226; border:1px solid #243042; border-radius:.9rem; padding:1rem; margin:1rem 0}
+    .btn{padding:.7rem 1.25rem; color:#0b1226; font-weight:800; border-radius:.75rem; transition: all .2s ease; background:var(--blue)}
+    .btn:hover{transform: translateY(-1px); box-shadow:0 8px 24px rgba(59,130,246,.35)}
+    .btn.alt{background:var(--emerald); color:#0b1226}
+    .ok{display:none; margin-top:.6rem; padding:.6rem .9rem; border-radius:.6rem; font-weight:700; font-size:.95rem}
+    .ok.good{display:block; background-color:#16a34a22; color:#22c55e}
+    .ok.bad{display:block; background-color:#ef444422; color:#ef4444}
+    .tbl{width:100%; border-collapse:separate; border-spacing:0; overflow:hidden; border-radius:.75rem; border:1px solid #243042; margin-top:.75rem}
+    .tbl th,.tbl td{padding:.75rem 1rem; border-bottom:1px solid #243042}
+    .tbl tr:last-child td {border-bottom: none;}
+    .tbl th{background:#0f172a; text-align:left; color:#e5e7eb; font-weight:600}
+    .tbl td.icon::before{content:"🔹 "}
+    .hint{font-size:.9rem; color:#9ca3af}
+    .pill{font-size:.75rem; font-weight:700; padding:.2rem .6rem; border-radius:999px; border:1px solid #243042; background:#0b1226; color:#e5e7eb}
+    .title-gradient{background:linear-gradient(90deg,#60a5fa,#22d3ee,#a78bfa); -webkit-background-clip:text; background-clip:text; color:transparent; animation:gradient-move 8s ease infinite; background-size:300% 300%}
+    @keyframes gradient-move{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+    .sticky-nav{position:sticky;top:0;z-index:50;background:#0b1226cc;backdrop-filter:blur(6px);padding:.5rem 1rem;border-bottom:1px solid #243042;display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem}
+    .sticky-nav a{margin:0 .2rem; font-weight:800; transition:.2s}
+    .sticky-nav a:nth-child(1){color:var(--blue)}
+    .sticky-nav a:nth-child(2){color:var(--cyan)}
+    .sticky-nav a:nth-child(3){color:var(--pink)}
+    .sticky-nav a:nth-child(4){color:var(--amber)}
+    .sticky-nav a:nth-child(5){color:var(--pink)}
+    .sticky-nav a:nth-child(6){color:var(--emerald)}
+    .sticky-nav a:nth-child(7){color:var(--pink)}
+    .sticky-nav a:nth-child(8){color:var(--violet)}
+    .sticky-nav a:nth-child(9){color:var(--pink)}
+    .sticky-nav a:nth-child(10){color:var(--cyan)}
+    .sticky-nav a:nth-child(11){color:var(--rose)}
+    .sticky-nav a:nth-child(12){color:var(--emerald)}
+    .sticky-nav a:hover{filter:brightness(1.25)}
+    .hdr[data-color="blue"] h2{color:var(--blue)}
+    .hdr[data-color="cyan"] h2{color:var(--cyan)}
+    .hdr[data-color="amber"] h2{color:var(--amber)}
+    .hdr[data-color="emerald"] h2{color:var(--emerald)}
+    .hdr[data-color="violet"] h2{color:var(--violet)}
+    .hdr[data-color="rose"] h2{color:var(--rose)}
+    .hdr[data-color="pink"] h2{color:var(--pink)}
+    @media print{ .cnt{max-height:none !important; overflow:visible !important; padding:0 0 .5rem 0} .icon{display:none} a[href]::after{content:""} }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- Sommaire sticky -->
+  <nav class="sticky-nav">
+    <a href="#intro">🧭 Intro</a>
+    <a href="#notion">📘 Notion</a>
+    <a href="#quiz1">🧪 Quiz I</a>
+    <a href="#cadre">⚖️ Cadre légal & sources</a>
+    <a href="#quiz2">🧪 Quiz II</a>
+    <a href="#preparer">🧰 Préparer</a>
+    <a href="#quiz3">🧪 Quiz III</a>
+    <a href="#demarche">🧭 Démarche</a>
+    <a href="#quiz4">🧪 Quiz IV</a>
+    <a href="#outils">🛠️ Outils</a>
+    <a href="#test">🎯 Test final</a>
+    <a href="#piece">📎 Pièce jointe</a>
+  </nav>
+
+  <div class="max-w-6xl mx-auto p-4 md:p-8">
+
+    <header class="text-center mb-8">
+      <h1 class="text-3xl md:text-5xl font-extrabold title-gradient">✨ Paie_B3_M1_003 — La veille juridique ✨</h1>
+      <p class="mt-3 text-lg text-slate-300">Version détaillée & interactive (strictement sur le modèle initial) : sous-sections, tableaux, mini-outils, <strong>quiz par section</strong> + <strong>test final</strong>.</p>
+      <div class="mt-3 flex flex-wrap gap-2 justify-center">
+        <span class="pill">📘 Notion</span><span class="pill">⚖️ Cadre légal & sources</span><span class="pill">🧰 Préparer</span><span class="pill">🧭 Démarche</span><span class="pill">🧪 Quiz x5</span>
+      </div>
+      <div class="mt-4 flex gap-2 justify-center">
+        <button class="btn alt" onclick="window.print()">🖨️ Imprimer / Export PDF</button>
+        <a class="btn" target="_blank" rel="noopener" href="https://drive.google.com/file/d/1A8HuJ2ob_tve_ePEXv-RoxxLfslFsABh/view?usp=drive_link">📂 Ouvrir la pièce jointe</a>
+      </div>
+    </header>
+
+    <!-- I0 - Introduction -->
+    <section id="intro" class="card">
+      <div class="hdr" data-color="blue" onclick="toggle(this)">
+        <div class="flex items-center gap-3"><span class="text-2xl">🧭</span><h2 class="text-xl font-semibold">Introduction & objectifs</h2></div>
+        <svg class="icon w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+      </div>
+      <div class="cnt">
+        <div class="pt-4">
+          <div class="subnav"><a href="#i-contexte">Contexte</a><a href="#i-obj">Objectifs</a></div>
+          <div class="box" id="i-contexte" style="border-left-color:var(--blue)">
+            <h3 class="font-bold" style="color:var(--blue)">Pourquoi une veille juridique paie ?</h3>
+            <p class="text-slate-300">Le droit social évolue en permanence (lois, décrets, CCN, doctrine). Sans système de veille, <strong>risques de non-conformité</strong>, redressements et erreurs de paie.</p>
+          </div>
+          <div class="box" id="i-obj" style="border-left-color:var(--emerald)">
+            <h3 class="font-bold" style="color:var(--emerald)">Objectifs pédagogiques</h3>
+            <ul class="list-disc list-inside text-slate-300 space-y-1">
+              <li>Structurer un <strong>processus continu</strong> de veille.</li>
+              <li>Identifier les <strong>sources d’autorité</strong> et les échéances.</li>
+              <li>Produire des <strong>livrables</strong> actionnables (notes, checklists, alertes).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- I - Notion de veille juridique -->
+    <section id="notion" class="card">
+      <div class="hdr" data-color="cyan" onclick="toggle(this)">
+        <div class="flex items-center gap-3"><span class="text-2xl">📘</span><h2 class="text-xl font-semibold">I — Notion de veille juridique</h2></div>
+        <svg class="icon w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+      </div>
+      <div class="cnt">
+        <div class="pt-4">
+          <div class="subnav"><a href="#n-contexte">Contexte</a><a href="#n-def">Définition</a><a href="#n-finalite">Finalité</a><a href="#n-veille-info">Veille vs recherche</a></div>
+          <div class="box" id="n-contexte" style="border-left-color:var(--cyan)">
+            <h3 class="font-bold" style="color:var(--cyan)">Contexte</h3>
+            <p class="text-slate-300">En paie, le cadre légal évolue <strong>en continu</strong> (lois, décrets, accords, circulaires). La veille est un <strong>processus organisé</strong> pour anticiper et sécuriser.</p>
+          </div>
+          <div class="box" id="n-def" style="border-left-color:var(--blue)">
+            <h3 class="font-bold" style="color:var(--blue)">Définition (synthèse)</h3>
+            <p class="text-slate-300">Surveillance <strong>continue</strong> et <strong>itérative</strong> des textes et doctrines applicables à l'entreprise, avec <em>collecte, analyse, diffusion</em>.</p>
+          </div>
+          <div class="box" id="n-finalite" style="border-left-color:var(--emerald)">
+            <h3 class="font-bold" style="color:var(--emerald)">Finalité</h3>
+            <ul class="list-disc list-inside text-slate-300 space-y-1">
+              <li>Assurer la <strong>conformité</strong> paie/RH et <strong>limiter les risques</strong>.</li>
+              <li><strong>Décider</strong> rapidement (échéances d'entrée en vigueur, rétroactivité).</li>
+              <li>Produire des <strong>livrables</strong> utiles : notes, newsletters, checklists.</li>
+            </ul>
+          </div>
+          <div class="box" id="n-veille-info" style="border-left-color:var(--violet)">
+            <h3 class="font-bold" style="color:var(--violet)">Veille ≠ recherche ponctuelle</h3>
+            <table class="tbl text-sm">
+              <thead><tr><th>Point</th><th>Veille</th><th>Recherche d’info</th></tr></thead>
+              <tbody>
+                <tr><td class="icon">Temporalité</td><td>Long terme, récurrente</td><td>À un instant T</td></tr>
+                <tr><td class="icon">Organisation</td><td>Processus + outils</td><td>Ad hoc</td></tr>
+                <tr><td class="icon">Sortie</td><td>Alertes, notes, tableaux</td><td>Documents trouvés</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- II - Quiz I -->
+    <section id="quiz1" class="card">
+      <div class="hdr" data-color="pink" onclick="toggle(this)">
+        <div class="flex items-center gap-3"><span class="text-2xl">🧪</span><h2 class="text-xl font-semibold">II — Exercice : Quiz (Notion)</h2></div>
+        <svg class="icon w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+      </div>
+      <div class="cnt">
+        <div class="pt-4">
+          <div class="q">
+            <p class="font-semibold">Q1/3</p>
+            <p>La veille juridique est surtout…</p>
+            <label class="block mt-2"><input type="radio" name="n1" value="a"> Une activité continue et organisée</label>
+            <label class="block mt-1"><input type="radio" name="n1" value="b"> Une recherche ponctuelle</label>
+            <button class="btn mt-2" onclick="checkOne('n1','a','n1-fb','C’est un processus structuré et récurrent.')">Valider</button>
+            <div id="n1-fb" class="ok"></div>
+          </div>
+          <div class="q">
+            <p class="font-semibold">Q2/3</p>
+            <p>Objectif principal ?</p>
+            <label class="block mt-2"><input type="radio" name="n2" value="a"> Divertir</label>
+            <label class="block mt-1"><input type="radio" name="n2" value="b"> Anticiper et sécuriser la conformité</label>
+            <button class="btn mt-2" onclick="checkOne('n2','b','n2-fb','Finalité : anticipation, conformité, décision.')">Valider</button>
+            <div id="n2-fb" class="ok"></div>
+          </div>
+          <div class="q">
+            <p class="font-semibold">Q3/3</p>
+            <p>Choisis la bonne association : <em>Veille</em> = …</p>
+            <label class="block mt-2"><input type="radio" name="n3" value="a"> One-shot, sans organisation</label>
+            <label class="block mt-1"><input type="radio" name="n3" value="b"> Processus long terme + livrables</label>
+            <button class="btn mt-2" onclick="checkOne('n3','b','n3-fb','On produit des notes/alertes, on capitalise.')">Valider</button>
+            <div id="n3-fb" class="ok"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- III - Cadre légal & sources -->
+    <section id="cadre" class="card">
+      <div class="hdr" data-color="amber" onclick="toggle(this)">
+        <div class="flex items-center gap-3"><span class="text-2xl">⚖️</span><h2 class="text-xl font-semibold">III — Cadre légal & sources d’autorité</h2></div>
+        <svg class="icon w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+      </div>
+      <div class="cnt">
+        <div class="pt-4">
+          <div class="subnav"><a href="#c-hierarchie">Hiérarchie des normes</a><a href="#c-sources">Sources clés</a><a href="#c-ech">Échéances</a></div>
+          <div class="box" id="c-hierarchie" style="border-left-color:var(--amber)">
+            <h3 class="font-bold" style="color:var(--amber)">Hiérarchie des normes (rappel)</h3>
+            <table class="tbl text-sm"><thead><tr><th>Niveau</th><th>Exemples</th><th>Effet</th></tr></thead>
+              <tbody>
+                <tr><td class="icon">Bloc constitutionnel</td><td>Constitution</td><td>Cadre suprême</td></tr>
+                <tr><td class="icon">Loi / Ordonnance</td><td>Code du travail</td><td>Obligations générales</td></tr>
+                <tr><td class="icon">Règlements</td><td>Décrets, arrêtés</td><td>Précisions d’application</td></tr>
+                <tr><td class="icon">Convention/Accord</td><td>CCN, Avenants</td><td>Possibles règles plus favorables</td></tr>
+                <tr><td class="icon">Doctrine/admin.</td><td>URSSAF, BOFiP</td><td>Interprétation</td></tr>
+              </tbody></table>
+          </div>
+          <div class="box" id="c-sources" style="border-left-color:var(--rose)">
+            <h3 class="font-bold" style="color:var(--rose)">Sources clés (sélection)</h3>
+            <ul class="list-disc list-inside text-slate-300 space-y-1">
+              <li><strong>Légifrance</strong> (lois, décrets, JO), <strong>Service-Public</strong>, <strong>URSSAF</strong>, <strong>BOFiP</strong> (fiscal), <strong>CNIL</strong> (données).</li>
+              <li>Écosystème : <em>BOSS</em> (sécurité sociale), circulaires, FAQ ministérielles.</li>
+            </ul>
+          </div>
+          <div class="box" id="c-ech" style="border-left-color:var(--cyan)">
+            <h3 class="font-bold" style="color:var(--cyan)">Mini-timeline d’entrée en vigueur (mock)</h3>
+            <div class="grid grid-cols-3 gap-2 text-sm mt-2">
+              <label>Texte<input id="tl-name" class="w-full rounded-md p-1" placeholder="Décret SMIC"></label>
+              <label>Publié le<input id="tl-pub" type="date" class="w-full rounded-md p-1"></label>
+              <label>En vigueur le<input id="tl-eff" type="date" class="w-full rounded-md p-1"></label>
+            </div>
+            <button class="btn mt-2" onclick="addTimeline()">Ajouter</button>
+            <div id="out-timeline" class="ok mt-2" style="display:none"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- IV - Quiz II -->
+    <section id="quiz2" class="card">
+      <div class="hdr" data-color="pink" onclick="toggle(this)">
+        <div class="flex items-center gap-3"><span class="text-2xl">🧪</span><h2 class="text-xl font-semibold">IV — Exercice : Quiz (Cadre & sources)</h2></div>
+        <svg class="icon w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+      </div>
+      <div class="cnt">
+        <div class="pt-4">
+          <div class="q"><p class="font-semibold">Q1/3</p>
+            <p>Le BOFiP traite surtout…</p>
+            <label class="block mt-1"><input type="radio" name="c1" value="a"> Du droit fiscal</label>
+            <label class="block mt-1"><input type="radio" name="c1" value="b"> Des conventions collectives</label>
+            <button class="btn mt-2" onclick="checkOne('c1','a','c1-fb','BOFiP = doctrine fiscale.')">Valider</button>
+            <div id="c1-fb" class="ok"></div>
+          </div>
+          <div class="q"><p class="font-semibold">Q2/3</p>
+            <p>Les décrets servent à…</p>
+            <label class="block mt-1"><input type="radio" name="c2" value="a"> Détailler l’application d’une loi</label>
+            <label class="block mt-1"><input type="radio" name="c2" value="b"> Remplacer une convention</label>
+            <button class="btn mt-2" onclick="checkOne('c2','a','c2-fb','Précisions réglementaires d’exécution.')">Valider</button>
+            <div id="c2-fb" class="ok"></div>
+          </div>
+          <div class="q"><p class="font-semibold">Q3/3</p>
+            <p>Une CCN peut être…</p>
+            <label class="block mt-1"><input type="radio" name="c3" value="a"> Moins favorable que la loi</label>
+            <label class="block mt-1"><input type="radio" name="c3" value="b"> Plus favorable que la loi</label>
+            <button class="btn mt-2" onclick="checkOne('c3','b','c3-fb','Principe de faveur dans son champ.')">Valider</button>
+            <div id="c3-fb" class="ok"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- V - Préparer son système de veille juridique -->
+    <section id="preparer" class="card">
+      <div class="hdr" data-color="emerald" onclick="toggle(this)">
+        <div class="flex items-center gap-3"><span class="text-2xl">🧰</span><h2 class="text-xl font-semibold">V — Préparer son système de veille</h2></div>
+        <svg class="icon w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+      </div>
+      <div class="cnt">
+        <div class="pt-4">
+          <div class="subnav"><a href="#p-objectifs">Objectifs & périmètre</a><a href="#p-mots">Opérateurs/mots-clés</a><a href="#p-sources">Matrice sources</a></div>
+          <div class="box" id="p-objectifs" style="border-left-color:var(--emerald)">
+            <h3 class="font-bold" style="color:var(--emerald)">Objectifs & périmètre</h3>
+            <ul class="list-disc list-inside text-slate-300 space-y-1">
+              <li>Objectifs <strong>SMART</strong> (thèmes, publics, livrables, fréquence).</li>
+              <li>Destinataires : paie, RH, direction, élus (formats adaptés).</li>
+            </ul>
+          </div>
+          <div class="box" id="p-mots" style="border-left-color:var(--cyan)">
+            <h3 class="font-bold" style="color:var(--cyan)">Générateur d’opérateurs (juridique)</h3>
+            <div class="grid md:grid-cols-3 gap-2 text-sm mt-2">
+              <label>Expression exacte<input id="b-exact" class="w-full rounded-md p-1" placeholder="&quot;réduction générale cotisations&quot;"></label>
+              <label>Inclure (ET)<input id="b-and" class="w-full rounded-md p-1" placeholder="URSSAF; décret; arrêté"></label>
+              <label>Synonymes (OU)<input id="b-or" class="w-full rounded-md p-1" placeholder="SMIC; salaire minimum"></label>
+              <label>Exclure (SAUF)<input id="b-not" class="w-full rounded-md p-1" placeholder="pub; publicité"></label>
+              <label>site:<input id="b-site" class="w-full rounded-md p-1" placeholder="site:legifrance.gouv.fr"></label>
+              <label>filetype:<input id="b-file" class="w-full rounded-md p-1" placeholder="filetype:pdf"></label>
+            </div>
+            <button class="btn mt-2" onclick="buildQuery()">Construire la requête</button>
+            <div id="out-bquery" class="ok mt-2" style="display:none"></div>
+          </div>
+          <div class="box" id="p-sources" style="border-left-color:var(--violet)">
+            <h3 class="font-bold" style="color:var(--violet)">Matrice des sources</h3>
+            <table class="tbl text-sm">
+              <thead><tr><th>Type</th><th>Exemples</th><th>Usage</th></tr></thead>
+              <tbody>
+                <tr><td class="icon">Formalisées</td><td>Légifrance, Service-Public, URSSAF, BOFiP</td><td>Références fiables</td></tr>
+                <tr><td class="icon">Informelles</td><td>Blogs RH/Juridiques, LinkedIn</td><td>Signaux faibles</td></tr>
+                <tr><td class="icon">Outils</td><td>RSS, alertes, agrégateurs</td><td>Automatiser la collecte</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VI - Quiz III -->
+    <section id="quiz3" class="card">
+      <div class="hdr" data-color="pink" onclick="toggle(this)">
+        <div class="flex items-center gap-3"><span class="text-2xl">🧪</span><h2 class="text-xl font-semibold">VI — Exercice : Quiz (Préparer)</h2></div>
+        <svg class="icon w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+      </div>
+      <div class="cnt">
+        <div class="pt-4">
+          <div class="q"><p class="font-semibold">Q1/2</p>
+            <p>Le champ « Synonymes (OU) » doit…</p>
+            <label class="block mt-1"><input type="radio" name="p1" value="a"> Remplacer le champ ET</label>
+            <label class="block mt-1"><input type="radio" name="p1" value="b"> Élargir les résultats avec des mots proches</label>
+            <button class="btn mt-2" onclick="checkOne('p1','b','p1-fb','OU élargit, ET restreint, SAUF exclut.')">Valider</button>
+            <div id="p1-fb" class="ok"></div>
+          </div>
+          <div class="q"><p class="font-semibold">Q2/2</p>
+            <p>« site:legifrance.gouv.fr filetype:pdf » sert à…</p>
+            <label class="block mt-1"><input type="radio" name="p2" value="a"> Cibler un site et un format précis</label>
+            <label class="block mt-1"><input type="radio" name="p2" value="b"> Traduire une page</label>
+            <button class="btn mt-2" onclick="checkOne('p2','a','p2-fb','Filtrer par domaine et type de document.')">Valider</button>
+            <div id="p2-fb" class="ok"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VII - Démarche de veille (collecte/analyse/diffusion) -->
+    <section id="demarche" class="card">
+      <div class="hdr" data-color="violet" onclick="toggle(this)">
+        <div class="flex items-center gap-3"><span class="text-2xl">🧭</span><h2 class="text-xl font-semibold">VII — Démarche de veille juridique</h2></div>
+        <svg class="icon w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+      </div>
+      <div class="cnt">
+        <div class="pt-4">
+          <div class="subnav"><a href="#d-collecte">Collecte</a><a href="#d-analyse">Analyse</a><a href="#d-diffusion">Diffusion & curation</a></div>
+          <div class="box" id="d-collecte" style="border-left-color:var(--cyan)">
+            <h3 class="font-bold" style="color:var(--cyan)">Collecte</h3>
+            <ul class="list-disc list-inside text-slate-300 space-y-1">
+              <li><strong>Pull</strong> : requêtes + opérateurs (voir générateur).</li>
+              <li><strong>Push</strong> : alertes e-mail, <strong>RSS</strong>, newsletters officielles.</li>
+            </ul>
+          </div>
+          <div class="box" id="d-analyse" style="border-left-color:var(--emerald)">
+            <h3 class="font-bold" style="color:var(--emerald)">Analyse : score fiabilité (mock)</h3>
+            <div class="grid grid-cols-3 gap-2 text-sm mt-2">
+              <label>Récence (0–5)<input id="sc-rec" type="number" min="0" max="5" value="4" class="w-full rounded-md p-1"></label>
+              <label>Autorité (0–5)<input id="sc-aut" type="number" min="0" max="5" value="5" class="w-full rounded-md p-1"></label>
+              <label>Concordance (0–5)<input id="sc-con" type="number" min="0" max="5" value="4" class="w-full rounded-md p-1"></label>
+            </div>
+            <button class="btn mt-2" onclick="scoreSource()">Calculer le score</button>
+            <div id="out-score" class="ok mt-2" style="display:none"></div>
+          </div>
+          <div class="box" id="d-diffusion" style="border-left-color:var(--amber)">
+            <h3 class="font-bold" style="color:var(--amber)">Diffusion & curation</h3>
+            <ul class="list-disc list-inside text-slate-300 space-y-1">
+              <li><strong>Pull</strong> : note de veille, base de connaissance.</li>
+              <li><strong>Push</strong> : newsletter interne, canal Teams, curation.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIII - Quiz IV -->
+    <section id="quiz4" class="card">
+      <div class="hdr" data-color="pink" onclick="toggle(this)">
+        <div class="flex items-center gap-3"><span class="text-2xl">🧪</span><h2 class="text-xl font-semibold">VIII — Exercice : Quiz (Démarche)</h2></div>
+        <svg class="icon w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+      </div>
+      <div class="cnt">
+        <div class="pt-4">
+          <div class="q"><p class="font-semibold">Q1/3</p>
+            <p>Le RSS appartient plutôt au mode…</p>
+            <label class="block mt-1"><input type="radio" name="d1" value="a"> Pull</label>
+            <label class="block mt-1"><input type="radio" name="d1" value="b"> Push</label>
+            <button class="btn mt-2" onclick="checkOne('d1','b','d1-fb','Le site pousse les mises à jour vers toi.')">Valider</button>
+            <div id="d1-fb" class="ok"></div>
+          </div>
+          <div class="q"><p class="font-semibold">Q2/3</p>
+            <p>La curation consiste à…</p>
+            <label class="block mt-1"><input type="radio" name="d2" value="a"> Agréger au hasard</label>
+            <label class="block mt-1"><input type="radio" name="d2" value="b"> Sélectionner & partager des contenus pertinents</label>
+            <button class="btn mt-2" onclick="checkOne('d2','b','d2-fb','Sélection, commentaire, diffusion ciblée.')">Valider</button>
+            <div id="d2-fb" class="ok"></div>
+          </div>
+          <div class="q"><p class="font-semibold">Q3/3</p>
+            <p>Pour fiabiliser une info, tu…</p>
+            <label class="block mt-1"><input type="radio" name="d3" value="a"> Te contentes d’un seul blog</label>
+            <label class="block mt-1"><input type="radio" name="d3" value="b"> Recoupes avec plusieurs sources fiables</label>
+            <button class="btn mt-2" onclick="checkOne('d3','b','d3-fb','Recouper et vérifier l’actualité de la source.')">Valider</button>
+            <div id="d3-fb" class="ok"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Outils interactifs (générateurs + checklist) -->
+    <section id="outils" class="card">
+      <div class="hdr" data-color="pink" onclick="toggle(this)">
+        <div class="flex items-center gap-3"><span class="text-2xl">🛠️</span><h2 class="text-xl font-semibold">Outils de veille juridique</h2></div>
+        <svg class="icon w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+      </div>
+      <div class="cnt">
+        <div class="pt-4 grid md:grid-cols-2 gap-4">
+          <div class="box" style="border-left-color:var(--cyan)">
+            <h3 class="font-bold" style="color:var(--cyan)">🔔 Générateur d’alertes (mock)</h3>
+            <div class="grid grid-cols-2 gap-2 text-sm mt-2">
+              <label>Mot-clé<input id="al-key" class="w-full rounded-md p-1" placeholder="ex. SMIC, congés payés"></label>
+              <label>Fréquence<select id="al-freq" class="w-full rounded-md p-1"><option>Quotidienne</option><option>Hebdomadaire</option><option>Mensuelle</option></select></label>
+              <label class="col-span-2">Sources
+                <div class="mt-1 space-x-2">
+                  <label><input type="checkbox" class="mr-1" value="Légifrance" checked> Légifrance</label>
+                  <label><input type="checkbox" class="mr-1" value="Service-Public.fr"> Service-Public.fr</label>
+                  <label><input type="checkbox" class="mr-1" value="URSSAF"> URSSAF</label>
+                  <label><input type="checkbox" class="mr-1" value="BOFiP"> BOFiP</label>
+                </div>
+              </label>
+            </div>
+            <button class="btn mt-2" onclick="genAlert()">Générer l’aperçu</button>
+            <div id="out-alert" class="ok mt-2" style="display:none"></div>
+          </div>
+          <div class="box" style="border-left-color:var(--emerald)">
+            <h3 class="font-bold" style="color:var(--emerald)">📚 Checklist conformité</h3>
+            <div class="grid grid-cols-3 gap-2 text-sm mt-2">
+              <label>Thème<select id="sc-type" class="w-full rounded-md p-1"><option>Paie</option><option>Temps de travail</option><option>Protection des données</option></select></label>
+              <label>Référence<input id="sc-name" class="w-full rounded-md p-1" placeholder="ex. Décret n°…"></label>
+              <label>URL<input id="sc-url" class="w-full rounded-md p-1" placeholder="https://..."></label>
+              <label class="col-span-3">Commentaire<input id="sc-note" class="w-full rounded-md p-1" placeholder="Échéance, périmètre, impacts…"></label>
+            </div>
+            <button class="btn mt-2" onclick="addSource()">Ajouter</button>
+            <div id="out-sources" class="ok mt-2" style="display:none"></div>
+            <button class="btn alt mt-2" onclick="exportSources()">⬇️ Exporter CSV</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Test final (QCM + barème) -->
+    <section id="test" class="card">
+      <div class="hdr" data-color="rose" onclick="toggle(this)">
+        <div class="flex items-center gap-3"><span class="text-2xl">🎯</span><h2 class="text-xl font-semibold">Test final — QCM + barème (12 pts)</h2></div>
+        <svg class="icon w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+      </div>
+      <div class="cnt">
+        <div class="pt-4 text-slate-300">
+          <div class="q"><p class="font-semibold">1. La veille juridique est…</p>
+            <label class="block mt-1"><input type="radio" name="t1" value="a"> Ponctuelle</label>
+            <label class="block mt-1"><input type="radio" name="t1" value="b"> Continue et itérative</label>
+          </div>
+          <div class="q"><p class="font-semibold">2. Veille vs recherche : coche la bonne paire</p>
+            <label class="block mt-1"><input type="radio" name="t2" value="a"> Veille = court terme / Recherche = long terme</label>
+            <label class="block mt-1"><input type="radio" name="t2" value="b"> Veille = long terme / Recherche = ponctuelle</label>
+          </div>
+          <div class="q"><p class="font-semibold">3. BOFiP traite surtout…</p>
+            <label class="block mt-1"><input type="radio" name="t3" value="a"> Droit fiscal</label>
+            <label class="block mt-1"><input type="radio" name="t3" value="b"> Droit des conventions collectives</label>
+          </div>
+          <div class="q"><p class="font-semibold">4. Lequel est un opérateur qui restreint ?</p>
+            <label class="block mt-1"><input type="radio" name="t4" value="a"> OU</label>
+            <label class="block mt-1"><input type="radio" name="t4" value="b"> ET</label>
+          </div>
+          <div class="q"><p class="font-semibold">5. site: + filetype: servent à…</p>
+            <label class="block mt-1"><input type="radio" name="t5" value="a"> Traduire la page</label>
+            <label class="block mt-1"><input type="radio" name="t5" value="b"> Cibler un domaine et un format</label>
+          </div>
+          <div class="q"><p class="font-semibold">6. RSS =</p>
+            <label class="block mt-1"><input type="radio" name="t6" value="a"> Pull</label>
+            <label class="block mt-1"><input type="radio" name="t6" value="b"> Push</label>
+          </div>
+          <div class="q"><p class="font-semibold">7. La curation consiste à…</p>
+            <label class="block mt-1"><input type="radio" name="t7" value="a"> Sélectionner et partager des contenus</label>
+            <label class="block mt-1"><input type="radio" name="t7" value="b"> Publier sans lire</label>
+          </div>
+          <div class="q"><p class="font-semibold">8. Pourquoi éviter les simples favoris ?</p>
+            <textarea id="t8" rows="2" class="w-full rounded-md p-2 mt-2" placeholder="URL fragile, pas d’annotation, pas de date…"></textarea>
+          </div>
+          <div class="q"><p class="font-semibold">9. Donne 2 atouts & 2 limites de la veille</p>
+            <textarea id="t9" rows="2" class="w-full rounded-md p-2 mt-2" placeholder="Atouts… Limites…"></textarea>
+          </div>
+          <div class="q"><p class="font-semibold">10. Score source : récence 5, autorité 4, concordance 4 = ?</p>
+            <label class="block mt-1"><input type="radio" name="t10" value="a"> 10/15</label>
+            <label class="block mt-1"><input type="radio" name="t10" value="b"> 13/15</label>
+          </div>
+          <div class="q"><p class="font-semibold">11. Push =</p>
+            <label class="block mt-1"><input type="radio" name="t11" value="a"> Tu vas chercher</label>
+            <label class="block mt-1"><input type="radio" name="t11" value="b"> Tu reçois automatiquement</label>
+          </div>
+          <div class="q"><p class="font-semibold">12. Un livrable pertinent ?</p>
+            <label class="block mt-1"><input type="radio" name="t12" value="a"> Note de veille avec recommandations</label>
+            <label class="block mt-1"><input type="radio" name="t12" value="b"> Collection de liens sans tri</label>
+          </div>
+          <div class="flex items-center gap-3 mt-4">
+            <button class="btn" onclick="gradeFinal()">🧮 Calculer la note</button>
+            <span id="final-score" class="pill"></span>
+          </div>
+          <p id="final-fb" class="ok mt-2" style="display:none"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pièce jointe -->
+    <section id="piece" class="card">
+      <div class="hdr" data-color="emerald" onclick="toggle(this)">
+        <div class="flex items-center gap-3"><span class="text-2xl">📎</span><h2 class="text-xl font-semibold">Pièce jointe</h2></div>
+        <svg class="icon w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+      </div>
+      <div class="cnt">
+        <div class="pt-4">
+          <div class="box" style="border-left-color:var(--emerald)">
+            <h3 class="font-bold" style="color:var(--emerald)">🔗 Accéder au document du module</h3>
+            <p class="text-slate-300">Clique pour ouvrir <em>Paie_B3_M1_003_La veille juridique</em>.</p>
+            <a class="btn mt-2 inline-block" target="_blank" rel="noopener" href="https://drive.google.com/file/d/1A8HuJ2ob_tve_ePEXv-RoxxLfslFsABh/view?usp=drive_link">📂 Ouvrir la pièce jointe</a>
+            <p class="hint mt-2">Le lien s’ouvre dans un nouvel onglet.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    // ==================== Accordéons ====================
+    function toggle(h){
+      const c = h.nextElementSibling;
+      const i = h.querySelector('.icon');
+      const isOpen = c.classList.contains('open');
+      if (!isOpen) {
+        c.classList.add('open');
+        i && i.classList.add('open');
+        c.scrollTop = 0;
+      } else {
+        c.classList.remove('open');
+        i && i.classList.remove('open');
+      }
+    }
+    window.toggle = toggle;
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // Ouvre le 1er accordéon au chargement
+      const headers = document.querySelectorAll('.card .hdr');
+      if (headers.length > 0) toggle(headers[0]);
+
+      // Sommaire: ouvrir automatiquement la section ciblée
+      document.querySelectorAll('.sticky-nav a[href^="#"]').forEach(a => {
+        a.addEventListener('click', () => {
+          const id = a.getAttribute('href');
+          const sec = document.querySelector(id);
+          if (sec) {
+            const hdr = sec.querySelector('.hdr');
+            const cnt = hdr && hdr.nextElementSibling;
+            if (cnt && !cnt.classList.contains('open')) toggle(hdr);
+          }
+        });
+      });
+
+      // Lancer tests composants (non intrusifs)
+      runComponentTests();
+    });
+
+    // ==================== Helper radio ====================
+    function checkOne(name, good, fbId, explain){
+      const radios = document.getElementsByName(name);
+      let v = null; for (const r of radios){ if (r.checked) { v = r.value; break; }}
+      const fb = document.getElementById(fbId);
+      if (!fb) return;
+      if (!v){ fb.className='ok bad'; fb.style.display='block'; fb.textContent='❗ Sélectionne une réponse.'; return; }
+      if (v === good){ fb.className='ok good'; fb.style.display='block'; fb.textContent='👍 Bonne réponse ! ' + (explain||''); }
+      else { fb.className='ok bad'; fb.style.display='block'; fb.textContent='👎 Incorrect. ' + (explain||''); }
+    }
+    window.checkOne = checkOne;
+
+    // ==================== Cadre — timeline ====================
+    const _tl = [];
+    function addTimeline(){
+      const name = (document.getElementById('tl-name')?.value||'Texte').trim();
+      const pub  = document.getElementById('tl-pub')?.value||'';
+      const eff  = document.getElementById('tl-eff')?.value||'';
+      _tl.push({name,pub,eff});
+      const rows = _tl.map(t=>`<tr><td>${t.name}</td><td>${t.pub}</td><td>${t.eff}</td></tr>`).join('');
+      const el = document.getElementById('out-timeline'); if(!el) return;
+      el.style.display='block'; el.className='ok good';
+      el.innerHTML = '<table class="tbl text-sm"><thead><tr><th>Texte</th><th>Publication</th><th>Entrée en vigueur</th></tr></thead><tbody>'+rows+'</tbody></table>';
+    }
+    window.addTimeline = addTimeline;
+
+    // ==================== Préparer — constructeur de requête ====================
+    function buildQuery(){
+      const exact = (document.getElementById('b-exact')?.value||'').trim();
+      const must  = (document.getElementById('b-and')?.value||'').split(';').map(s=>s.trim()).filter(Boolean);
+      const or    = (document.getElementById('b-or')?.value||'').split(';').map(s=>s.trim()).filter(Boolean);
+      const not   = (document.getElementById('b-not')?.value||'').split(';').map(s=>s.trim()).filter(Boolean);
+      const site  = (document.getElementById('b-site')?.value||'').trim();
+      const file  = (document.getElementById('b-file')?.value||'').trim();
+
+      const parts = [];
+      if (exact) parts.push(exact.startsWith('"') ? exact : `"${exact}"`);
+      for (const m of must) parts.push(m);
+      if (or.length) parts.push('(' + or.join(' OR ') + ')');
+      for (const n of not) parts.push('-' + (/\s/.test(n) ? `"${n}"` : n));
+      if (site) parts.push(site);
+      if (file) parts.push(file);
+
+      const q = parts.join(' ').replace(/\s+/g,' ').trim() || '(vide)';
+      const out = document.getElementById('out-bquery');
+      if (!out) return;
+      out.style.display='block';
+      out.className='ok ' + (q==='(vide)' ? 'bad' : 'good');
+      out.textContent = q==='(vide)' ? '❗ Remplis au moins un champ.' : `🔎 Requête générée : ${q}`;
+    }
+    window.buildQuery = buildQuery;
+
+    // ==================== Démarche — score fiabilité ====================
+    function scoreSource(){
+      const n = (id)=> Number(document.getElementById(id)?.value||0);
+      const r = Math.max(0, Math.min(5, n('sc-rec')));
+      const a = Math.max(0, Math.min(5, n('sc-aut')));
+      const c = Math.max(0, Math.min(5, n('sc-con')));
+      const total = r + a + c; // /15
+      const out = document.getElementById('out-score'); if (!out) return;
+      out.style.display='block';
+      const qual = total>=13 ? 'Excellent' : total>=10 ? 'Solide' : total>=7 ? 'Moyen' : 'Faible';
+      out.className = 'ok ' + (total>=10 ? 'good' : 'bad');
+      out.textContent = `Score : ${total}/15 — ${qual} (Récence ${r}, Autorité ${a}, Concordance ${c})`;
+    }
+    window.scoreSource = scoreSource;
+
+    // ==================== Outils — générateur d’alertes ====================
+    function genAlert(){
+      const key = (document.getElementById('al-key')?.value||'').trim();
+      const freq = document.getElementById('al-freq')?.value || 'Hebdomadaire';
+      const checks = Array.from(document.querySelectorAll('#outils input[type="checkbox"]'));
+      const sources = checks.filter(c=>c.checked).map(c=>c.value);
+      const out = document.getElementById('out-alert'); if(!out) return;
+      if (!key){ out.style.display='block'; out.className='ok bad'; out.textContent='❗ Ajoute au moins un mot-clé.'; return; }
+      if (sources.length===0){ out.style.display='block'; out.className='ok bad'; out.textContent='❗ Sélectionne au moins une source.'; return; }
+      out.style.display='block'; out.className='ok good';
+      out.textContent = `🔔 Alerte « ${key} » — ${freq} — Sources : ${sources.join(', ')}`;
+    }
+    window.genAlert = genAlert;
+
+    // ==================== Outils — checklist conformité ====================
+    const _sources = [];
+    function addSource(){
+      const type = document.getElementById('sc-type')?.value || 'Paie';
+      const name = (document.getElementById('sc-name')?.value||'').trim();
+      const url  = (document.getElementById('sc-url')?.value||'').trim();
+      const note = (document.getElementById('sc-note')?.value||'').trim();
+      const out = document.getElementById('out-sources'); if(!out) return;
+
+      if (!name || !url){
+        out.style.display='block'; out.className='ok bad';
+        out.textContent='❗ Référence et URL sont requis.'; return;
+      }
+      _sources.push({type,name,url,note});
+      const rows = _sources.map(s=>`<tr><td>${s.type}</td><td>${s.name}</td><td><a href="${s.url}" target="_blank" rel="noopener">${s.url}</a></td><td>${s.note||''}</td></tr>`).join('');
+      out.style.display='block'; out.className='ok good';
+      out.innerHTML = '<table class="tbl text-sm"><thead><tr><th>Thème</th><th>Référence</th><th>URL</th><th>Commentaire</th></tr></thead><tbody>'+rows+'</tbody></table>';
+    }
+    window.addSource = addSource;
+
+    function exportSources(){
+      if (_sources.length===0){ alert('La checklist est vide.'); return; }
+      const header = ['Theme','Reference','URL','Commentaire'];
+      const esc = (s)=>('"'+String(s??'').replace(/"/g,'""')+'"');
+      const csv = [header.join(','), ..._sources.map(s=>[esc(s.type),esc(s.name),esc(s.url),esc(s.note)].join(','))].join('\n');
+      const blob = new Blob([csv], {type:'text/csv;charset=utf-8;'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'checklist_veille.csv';
+      document.body.appendChild(a); a.click();
+      a.remove(); URL.revokeObjectURL(url);
+    }
+    window.exportSources = exportSources;
+
+    // ==================== Test final — barème ====================
+    function gradeFinal(){
+      const answers = {
+        t1:'b', t2:'b', t3:'a', t4:'b', t5:'b',
+        t6:'b', t7:'a',           t10:'b', t11:'b', t12:'a'
+      };
+      let score = 0;
+      for (const k in answers){
+        const chosen = document.querySelector(`input[name="${k}"]:checked`)?.value;
+        if (chosen === answers[k]) score++;
+      }
+      // 10 Q fermées ici (t1..t7, t10..t12) => /10 ; +2 pts possibles via Q8–Q9
+      const final = document.getElementById('final-score');
+      if (final) final.textContent = `Score provisoire : ${score}/10 (📝 +2 pts possibles via Q8–Q9)`;
+      const fb = document.getElementById('final-fb');
+      if (fb){
+        fb.style.display='block';
+        fb.className = 'ok ' + (score>=7 ? 'good' : 'bad');
+        fb.textContent = score>=7 ? '👍 Bien joué ! Relis la partie « Préparer » pour viser le 10/10.' : '📚 Revois les sections Notion & Démarche et retente.';
+      }
+    }
+    window.gradeFinal = gradeFinal;
+
+    // ==================== Auto-tests légers ====================
+    function runComponentTests(){
+      const requiredIds = [
+        'out-bquery','out-score','out-alert','out-sources','final-score'
+      ];
+      requiredIds.forEach(id=>{
+        if (!document.getElementById(id)){
+          console.warn('[Veille] Élément manquant : #' + id);
+        }
+      });
+      const actions = [
+        ['#p-mots button','buildQuery'],
+        ['#d-analyse button','scoreSource'],
+        ['#outils .box button','genAlert/addSource/exportSources'],
+        ['#test button','gradeFinal']
+      ];
+      actions.forEach(([sel,fn])=>{
+        if (!document.querySelector(sel)) console.warn('[Veille] Bouton manquant pour :', fn);
+      });
+    }
+    window.runComponentTests = runComponentTests;
+  </script>
+</body>
+</html>
