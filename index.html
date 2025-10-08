@@ -43,8 +43,15 @@
     .pill{font-size:.75rem; font-weight:700; padding:.2rem .6rem; border-radius:999px; border:1px solid #243042; background:#0b1226; color:#e5e7eb}
     .title-gradient{background:linear-gradient(90deg,#60a5fa,#22d3ee,#a78bfa); -webkit-background-clip:text; background-clip:text; color:transparent; animation:gradient-move 8s ease infinite; background-size:300% 300%}
     @keyframes gradient-move{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
-    .sticky-nav{position:sticky;top:0;z-index:50;background:#0b1226cc;backdrop-filter:blur(6px);padding:.5rem 1rem;border-bottom:1px solid #243042;display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem}
-    .sticky-nav a{margin:0 .2rem; font-weight:800; transition:.2s}
+
+    /* NAV FIXE EN HAUT (dédupliqué) */
+    .sticky-nav{
+      position:fixed;top:0;left:0;right:0;z-index:100;
+      background:#0b1226e6;backdrop-filter:blur(6px);
+      padding:.5rem 1rem;border-bottom:1px solid #243042;
+      display:flex;flex-wrap:wrap;align-items:center;gap:.6rem
+    }
+    .sticky-nav a{margin:0 .2rem;font-weight:800;transition:.2s;white-space:nowrap}
     .sticky-nav a:nth-child(1){color:var(--blue)}
     .sticky-nav a:nth-child(2){color:var(--cyan)}
     .sticky-nav a:nth-child(3){color:var(--pink)}
@@ -58,6 +65,16 @@
     .sticky-nav a:nth-child(11){color:var(--rose)}
     .sticky-nav a:nth-child(12){color:var(--emerald)}
     .sticky-nav a:hover{filter:brightness(1.25)}
+    .sticky-spacer{height:60px}
+
+    /* Boutons de contrôle dans la barre */
+    .ctrl{
+      font-size:.85rem;font-weight:800;border:1px solid #243042;
+      background:#0b1226;color:#e5e7eb;padding:.3rem .6rem;border-radius:.5rem;cursor:pointer
+    }
+    .ctrl:hover{filter:brightness(1.25)}
+    .ctrl.alt{background:#0f172a}
+
     .hdr[data-color="blue"] h2{color:var(--blue)}
     .hdr[data-color="cyan"] h2{color:var(--cyan)}
     .hdr[data-color="amber"] h2{color:var(--amber)}
@@ -65,12 +82,18 @@
     .hdr[data-color="violet"] h2{color:var(--violet)}
     .hdr[data-color="rose"] h2{color:var(--rose)}
     .hdr[data-color="pink"] h2{color:var(--pink)}
-    @media print{ .cnt{max-height:none !important; overflow:visible !important; padding:0 0 .5rem 0} .icon{display:none} a[href]::after{content:""} }
+
+    @media print{
+      .cnt{max-height:none !important; overflow:visible !important; padding:0 0 .5rem 0}
+      .icon, .sticky-nav, .sticky-spacer{display:none}
+      a[href]::after{content:""}
+      body{padding-top:0 !important}
+    }
   </style>
 </head>
 <body class="antialiased">
 
-  <!-- Sommaire sticky -->
+  <!-- Barre fixe + commandes globales -->
   <nav class="sticky-nav">
     <a href="#intro">🧭 Intro</a>
     <a href="#notion">📘 Notion</a>
@@ -84,7 +107,12 @@
     <a href="#outils">🛠️ Outils</a>
     <a href="#test">🎯 Test final</a>
     <a href="#piece">📎 Pièce jointe</a>
+    <span class="grow"></span>
+    <button class="ctrl" onclick="openAll()">▼ Tout ouvrir</button>
+    <button class="ctrl" onclick="closeAll()">▲ Tout fermer</button>
+    <button class="ctrl alt" onclick="resetQuizzes()">♻︎ Réinitialiser les quiz</button>
   </nav>
+  <div class="sticky-spacer" id="nav-spacer"></div>
 
   <div class="max-w-6xl mx-auto p-4 md:p-8">
 
@@ -555,6 +583,25 @@
       }
     }
     window.toggle = toggle;
+
+    // --- Commandes globales ---
+    function openAll(){
+      document.querySelectorAll('.card .hdr').forEach(h=>{
+        const c=h.nextElementSibling; if(!c.classList.contains('open')) toggle(h);
+      });
+    }
+    function closeAll(){
+      document.querySelectorAll('.card .hdr').forEach(h=>{
+        const c=h.nextElementSibling; if(c.classList.contains('open')) toggle(h);
+      });
+    }
+    function resetQuizzes(){
+      document.querySelectorAll('input[type="radio"]').forEach(r=>{ r.checked=false; });
+      document.querySelectorAll('.ok').forEach(el=>{ el.style.display='none'; el.className='ok'; el.textContent=''; });
+      const fs=document.getElementById('final-score'); if(fs) fs.textContent='';
+      const ffb=document.getElementById('final-fb'); if(ffb){ ffb.style.display='none'; ffb.className='ok'; ffb.textContent=''; }
+    }
+    window.openAll=openAll; window.closeAll=closeAll; window.resetQuizzes=resetQuizzes;
 
     document.addEventListener('DOMContentLoaded', () => {
       // Ouvre le 1er accordéon au chargement
